@@ -191,6 +191,7 @@ const ProjectForm = ({
   uploading,
 }) => {
   const [form, setForm] = useState({
+    Category: initial?.Category || "", // Default-nya bisa Frontend atau kosong
     Title: initial?.Title || "",
     Description: initial?.Description || "",
     TechStack: Array.isArray(initial?.TechStack)
@@ -270,6 +271,26 @@ const ProjectForm = ({
           onChange={set("Github")}
           placeholder="https://github.com/username/repo"
         />
+
+{/* ====== DROPDOWN INPUT KATEGORI ====== */}
+        <div className="sm:col-span-2 space-y-1.5">
+          <label className="text-xs text-indigo-300/70 uppercase tracking-wider font-medium">
+            Project Category
+          </label>
+          <select
+            value={form.Category}
+            onChange={set("Category")}
+            required
+            className="w-full bg-[#0d0d22] border border-white/10 rounded-xl px-4 py-2.5 text-gray-200 text-sm outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/20 transition-all"
+          >
+            <option value="UI/UX">UI/UX</option>
+            <option value="Frontend">Frontend</option>
+            <option value="QA">QA</option>
+            <option value="Fullstack">Fullstack</option>
+            <option value="Android">Android</option>
+          </select>
+        </div>
+        {/* ====================================== */}
 
         <div className="sm:col-span-2 space-y-1.5">
           <label className="text-xs text-indigo-300/70 uppercase tracking-wider font-medium">
@@ -368,6 +389,7 @@ export default function Projects() {
     await supabase.from("projects").insert({
       Title: form.Title,
       Description: form.Description,
+      Category: form.Category, // <-- Tambahkan ini
       Img: imgUrl,
       TechStack: form.TechStack.split(",")
         .map((s) => s.trim())
@@ -392,6 +414,7 @@ export default function Projects() {
       .update({
         Title: form.Title,
         Description: form.Description,
+        Category: form.Category, // <-- Tambahkan ini
         Img: imgUrl,
         TechStack: form.TechStack.split(",")
           .map((s) => s.trim())

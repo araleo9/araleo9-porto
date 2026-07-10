@@ -125,6 +125,7 @@ export default function FullWidthTabs() {
   const [certificates, setCertificates] = useState([]);
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [showAllCertificates, setShowAllCertificates] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("All");
   const isMobile = window.innerWidth < 768;
   const initialItems = isMobile ? 4 : 6;
 
@@ -192,7 +193,16 @@ export default function FullWidthTabs() {
     }
   }, []);
 
-  const displayedProjects = showAllProjects ? projects : projects.slice(0, initialItems);
+  // 1. Otomatis membuat list kategori unik dari data Supabase yang masuk
+  const categories = ["All", ...new Set(projects.map((project) => project.Category).filter(Boolean))];
+
+  // 2. Filter proyek berdasarkan kategori yang dipilih
+  const filteredProjects = selectedCategory === "All"
+    ? projects
+    : projects.filter((project) => project.Category === selectedCategory);
+
+  // 3. Potong jumlah data yang tampil sesuai status button "See More"
+  const displayedProjects = showAllProjects ? filteredProjects : filteredProjects.slice(0, initialItems);
   const displayedCertificates = showAllCertificates ? certificates : certificates.slice(0, initialItems);
 
   // Sisa dari komponen (return statement) tidak ada perubahan
@@ -310,6 +320,28 @@ export default function FullWidthTabs() {
           onChangeIndex={setValue}
         >
           <TabPanel value={value} index={0} dir={theme.direction}>
+            
+            {/* ====== TOMBOL FILTER KATEGORI DI SINI ====== */}
+            <div className="flex flex-wrap gap-2.5 mb-8 justify-center" data-aos="fade-up" data-aos-duration="800">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => {
+                    setSelectedCategory(cat);
+                    setShowAllProjects(false); // Reset "See More" tiap ganti kategori biar rapi
+                  }}
+                  className={`px-4 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition-all duration-300 ${
+                    selectedCategory === cat
+                      ? "bg-emerald-600/20 text-emerald-400 border-emerald-500/40 backdrop-blur-sm shadow-lg shadow-emerald-900/20"
+                      : "bg-[#011c16]/30 text-slate-400 border-emerald-500/10 hover:border-emerald-500/30 hover:text-white"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+            {/* ============================================ */}
+
             <div className="container mx-auto flex justify-center items-center overflow-hidden">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3 gap-5">
                 {displayedProjects.map((project, index) => (
@@ -329,7 +361,7 @@ export default function FullWidthTabs() {
                 ))}
               </div>
             </div>
-            {projects.length > initialItems && (
+            {filteredProjects.length > initialItems && (
               <div className="mt-6 w-full flex justify-start">
                 <ToggleButton
                   onClick={() => toggleShowMore('projects')}
