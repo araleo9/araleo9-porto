@@ -45,7 +45,7 @@ const ContactPage = () => {
 
     try {
       // Ganti dengan email Anda di FormSubmit
-      const formSubmitUrl = 'https://formsubmit.co/ekizulfarrachman@gmail.com';
+      const formSubmitUrl = 'https://formsubmit.co/laurashakira9@gmail.com';
       
       // Siapkan data form untuk FormSubmit
       const submitData = new FormData();
@@ -67,7 +67,7 @@ const ContactPage = () => {
         title: 'Berhasil!',
         text: 'Pesan Anda telah berhasil terkirim!',
         icon: 'success',
-        confirmButtonColor: '#6366f1',
+        confirmButtonColor: '#0d9488',
         timer: 2000,
         timerProgressBar: true
       });
@@ -84,7 +84,7 @@ const ContactPage = () => {
           title: 'Berhasil!',
           text: 'Pesan Anda telah berhasil terkirim!',
           icon: 'success',
-          confirmButtonColor: '#6366f1',
+          confirmButtonColor: '#0d9488',
           timer: 2000,
           timerProgressBar: true
         });
@@ -99,7 +99,7 @@ const ContactPage = () => {
           title: 'Gagal!',
           text: 'Terjadi kesalahan. Silakan coba lagi nanti.',
           icon: 'error',
-          confirmButtonColor: '#6366f1'
+          confirmButtonColor: '#0d9488'
         });
       }
     } finally {
@@ -117,9 +117,9 @@ const ContactPage = () => {
         >
           <span
             style={{
-              color: "#6366f1",
+              color: "#2ee5b5",
               backgroundImage:
-                "linear-gradient(45deg, #6366f1 10%, #a855f7 93%)",
+                "linear-gradient(45deg, #2ee5b5 10%, #a3e635 93%)",
               WebkitBackgroundClip: "text",
               backgroundClip: "text",
               WebkitTextFillColor: "transparent",
@@ -148,14 +148,14 @@ const ContactPage = () => {
           >
             <div className="flex justify-between items-start mb-8">
               <div>
-                <h2 className="text-4xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
+                <h2 className="text-4xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-[#0d9488] to-[#2ee5b5]">
                   Hubungi
                 </h2>
                 <p className="text-gray-400">
                   Ada yang ingin didiskusikan? Kirim saya pesan dan mari kita bicara.
                 </p>
               </div>
-              <Share2 className="w-10 h-10 text-[#6366f1] opacity-50" />
+              <Share2 className="w-10 h-10 text-[#2ee5b5] opacity-50" />
             </div>
 
             <form 
@@ -217,7 +217,7 @@ const ContactPage = () => {
                 data-aos-delay="400"
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[#6366f1]/20 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="w-full bg-gradient-to-r from-[#2ee5b5] to-[#a3e635] text-white py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[#6366f1]/20 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
               >
                 <Send className="w-5 h-5" />
                 {isSubmitting ? 'Mengirim...' : 'Kirim Pesan'}
