@@ -103,7 +103,6 @@ const SocialLinks = () => {
   useEffect(() => {
     AOS.init({
       offset: 10,
-     
     });
   }, []);
 
@@ -111,7 +110,7 @@ const SocialLinks = () => {
     <div className="w-full bg-gradient-to-br from-white/10 to-white/5 rounded-2xl p-6 py-8 backdrop-blur-xl">
       <h3
         className="text-xl font-semibold text-white mb-6 flex items-center gap-2"
-        data-aos="fade-down" 
+        data-aos="fade-down"
       >
         <span className="inline-block w-8 h-1 bg-emerald-500 rounded-full"></span>
         Connect With Me
@@ -127,17 +126,13 @@ const SocialLinks = () => {
                      bg-white/5 border border-white/10 overflow-hidden
                      hover:border-white/20 transition-all duration-500"
           data-aos="fade-up"
-          data-aos-delay="100" 
+          data-aos-delay="100"
         >
-          {/* Hover Gradient Background */}
           <div
             className={`absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500
                        bg-gradient-to-r ${linkedIn.gradient}`}
           />
-
-          {/* Content Container */}
           <div className="relative flex items-center gap-4">
-            {/* Icon Container */}
             <div className="relative flex items-center justify-center">
               <div
                 className="absolute inset-0 opacity-20 rounded-md transition-all duration-500
@@ -151,8 +146,6 @@ const SocialLinks = () => {
                 />
               </div>
             </div>
-
-            {/* Text Container */}
             <div className="flex flex-col">
               <span className="text-lg font-bold pt-[0.2rem] text-gray-200 tracking-tight leading-none group-hover:text-white transition-colors duration-300">
                 {linkedIn.displayName}
@@ -162,21 +155,11 @@ const SocialLinks = () => {
               </span>
             </div>
           </div>
-
-          {/* External Link */}
           <ExternalLink
             className="relative w-5 h-5 text-gray-500 group-hover:text-white
                        opacity-0 group-hover:opacity-100 transition-all duration-300
                        transform group-hover:translate-x-0 -translate-x-1"
           />
-
-          {/* Shine Effect */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none overflow-hidden">
-            <div
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent
-                               translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"
-            />
-          </div>
         </a>
 
         {/* Second Row - Instagram & YouTube */}
@@ -188,20 +171,19 @@ const SocialLinks = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="group relative flex items-center gap-3 p-4 rounded-xl 
-                               bg-white/5 border border-white/10 overflow-hidden
-                               hover:border-white/20 transition-all duration-500"
-              data-aos="fade-up" 
-              data-aos-delay={200 + index * 100} 
+                         bg-white/5 border border-white/10 overflow-hidden
+                         hover:border-white/20 transition-all duration-500"
+              data-aos="fade-up"
+              data-aos-delay={200 + index * 100}
             >
               <div
                 className={`absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500
-                                     bg-gradient-to-r ${link.gradient}`}
+                           bg-gradient-to-r ${link.gradient}`}
               />
-
               <div className="relative flex items-center justify-center">
                 <div
                   className="absolute inset-0 opacity-20 rounded-lg transition-all duration-500
-                                       group-hover:scale-125 group-hover:opacity-30"
+                             group-hover:scale-125 group-hover:opacity-30"
                   style={{ backgroundColor: link.color }}
                 />
                 <div className="relative p-2 rounded-lg">
@@ -211,8 +193,6 @@ const SocialLinks = () => {
                   />
                 </div>
               </div>
-
-              {/* Text Container */}
               <div className="flex flex-col min-w-0">
                 <span className="text-sm font-bold text-gray-200 group-hover:text-white transition-colors duration-300">
                   {link.displayName}
@@ -221,19 +201,11 @@ const SocialLinks = () => {
                   {link.subText}
                 </span>
               </div>
-
               <ExternalLink
                 className="w-4 h-4 text-gray-500 group-hover:text-white ml-auto
-                                       opacity-0 group-hover:opacity-100 transition-all duration-300
-                                       transform group-hover:translate-x-0 -translate-x-2"
+                           opacity-0 group-hover:opacity-100 transition-all duration-300
+                           transform group-hover:translate-x-0 -translate-x-2"
               />
-
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none overflow-hidden">
-                <div
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent
-                                       translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"
-                />
-              </div>
             </a>
           ))}
         </div>
@@ -247,20 +219,19 @@ const SocialLinks = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="group relative flex items-center gap-3 p-4 rounded-xl 
-                               bg-white/5 border border-white/10 overflow-hidden
-                               hover:border-white/20 transition-all duration-500"
-              data-aos="fade-up" 
+                         bg-white/5 border border-white/10 overflow-hidden
+                         hover:border-white/20 transition-all duration-500"
+              data-aos="fade-up"
               data-aos-delay={400 + index * 100}
             >
               <div
                 className={`absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500
-                                     bg-gradient-to-r ${link.gradient}`}
+                           bg-gradient-to-r ${link.gradient}`}
               />
-
               <div className="relative flex items-center justify-center">
                 <div
                   className="absolute inset-0 opacity-20 rounded-lg transition-all duration-500
-                                       group-hover:scale-125 group-hover:opacity-30"
+                             group-hover:scale-125 group-hover:opacity-30"
                   style={{ backgroundColor: link.color }}
                 />
                 <div className="relative p-2 rounded-lg">
@@ -270,8 +241,6 @@ const SocialLinks = () => {
                   />
                 </div>
               </div>
-
-              {/* Text Container */}
               <div className="flex flex-col min-w-0">
                 <span className="text-sm font-bold text-gray-200 group-hover:text-white transition-colors duration-300">
                   {link.displayName}
@@ -280,23 +249,20 @@ const SocialLinks = () => {
                   {link.subText}
                 </span>
               </div>
-
               <ExternalLink
                 className="w-4 h-4 text-gray-500 group-hover:text-white ml-auto
-                                       opacity-0 group-hover:opacity-100 transition-all duration-300
-                                       transform group-hover:translate-x-0 -translate-x-2"
+                           opacity-0 group-hover:opacity-100 transition-all duration-300
+                           transform group-hover:translate-x-0 -translate-x-2"
               />
-
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none overflow-hidden">
-                <div
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent
-                                       translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"
-                />
-              </div>
             </a>
           ))}
         </div>
-  
+
+        {/* Widget dipanggil bersih di sini (di luar semua tombol sosial media) */}
+        <div className="mt-2" data-aos="fade-up" data-aos-delay="600">
+          <PresenceWidget />
+        </div>
+
       </div>
     </div>
   );

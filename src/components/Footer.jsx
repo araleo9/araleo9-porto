@@ -13,7 +13,7 @@ const Footer = () => {
         <span className="block text-sm text-gray-400/80 text-center tracking-wide">
           © {currentYear}{" "}
           {/* Warna link diubah ke emerald/mint cerah agar selaras dengan tema hijau kamu */}
-          <a href="https://ekizr.com" className="text-emerald-400 hover:text-teal-300 hover:underline font-medium transition-colors">
+          <a href="https://araleo9.vercel.app/" className="text-emerald-400 hover:text-teal-300 hover:underline font-medium transition-colors">
             Laura™
           </a>
           . All Rights Reserved.

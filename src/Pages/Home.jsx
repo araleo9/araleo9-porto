@@ -143,10 +143,10 @@ const Home = () => {
         <title>Laura Shakira Aisyah Putri — Frontend Web Developer & Quality Assurance</title>
         <meta name="description" content="Website resmi Laura Shakira Aisyah Putri, Front-End Web Developer & Quality Assurance. Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupaya memberikan solusi terbaik dalam setiap proyek yang saya kerjakan." />
      <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://ekizr.com" />
+        <link rel="canonical" href="https://araleo9.vercel.app/" />
         <meta property="og:title" content="Laura Shakira Aisyah Putri — Frontend Web Developer & Quality Assurance" />
      <meta property="og:description" content="Website resmi dan portofolio Laura Shakira Aisyah Putri, Front-End Web Developer & Quality Assurance." />
-        <meta property="og:url" content="https://ekizr.com" />
+        <meta property="og:url" content="https://araleo9.vercel.app/" />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{`
           {
@@ -154,7 +154,7 @@ const Home = () => {
             "@type": "Person",
             "name": "Laura Shakira Aisyah Putri",
             "jobTitle": "Frontend Developer & Quality Assurance",
-            "url": "https://ekizr.com",
+            "url": "https://araleo9.vercel.app/",
             "sameAs": [
               "https://github.com/araleo9",
               "https://www.linkedin.com/in/laura-shakira-ap/",

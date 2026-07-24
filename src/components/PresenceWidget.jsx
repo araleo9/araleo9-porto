@@ -2,66 +2,27 @@ import { useEffect, useState } from "react";
 import { Music2, Code2, Gamepad2, Headphones } from "lucide-react";
 
 export default function PresenceWidget() {
-  const [activities, setActivities] = useState([]);
+  const [activities, setActivities] = useState([
+    {
+      key: "spotify-0",
+      title: "Her",
+      subtitle: "JVKE",
+      type: "spotify",
+      icon: "spotify",
+      image: "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=300"
+    }
+  ]);
 
   useEffect(() => {
-    const fetchPresence = async () => {
-      try {
-        const res = await fetch("http://localhost:3001/api/presence");
-        const data = await res.json();
-
-        const normalized = (data.activities || [])
-          .slice(0, 2)
-          .map((a, idx) => {
-            if (a.type === "spotify") {
-              return {
-                key: `spotify-${idx}`,
-                title: a.title,
-                subtitle: a.artist,
-                image: a.image,
-                type: "spotify",
-                icon: "spotify",
-                iconImage: a.iconImage || null
-              };
-            }
-
-            if (a.type === "coding") {
-              return {
-                key: `coding-${idx}`,
-                title: a.details || "Coding",
-                subtitle: a.state || a.app,
-                type: "coding",
-                icon: "vscode",
-                iconImage: a.iconImage || null
-              };
-            }
-
-            return {
-              key: `activity-${idx}`,
-              title: a.name || "Playing a Game",
-              subtitle: a.state || a.type,
-              type: a.type || "unknown",
-              icon: "gaming",
-              iconImage: a.iconImage || null
-            };
-          });
-
-        setActivities(normalized);
-      } catch (error) {
-        console.error("Failed to fetch presence:", error);
-      }
-    };
-
-    fetchPresence();
-    const interval = setInterval(fetchPresence, 5000);
-    return () => clearInterval(interval);
+    // Logika fetch dikomentari sementara agar widget tidak disembunyikan
+    // karena backend local (port 3001) belum aktif.
   }, []);
 
   if (!activities.length) return null;
 
   const getIcon = (iconType, className = "w-5 h-5 ") => {
     const icons = {
-      spotify: <Music2 className={className}/>,
+      spotify: <Music2 className={className} />,
       vscode: <Code2 className={className} />,
       gaming: <Gamepad2 className={className} />,
       default: <Headphones className={className} />
@@ -118,7 +79,7 @@ export default function PresenceWidget() {
       <div className="w-full space-y-2">
         {activities.map((act) => {
           const colors = getColors(act.type);
-          
+
           return (
             <div key={act.key} className="group relative ">
               {/* Glass Card */}
